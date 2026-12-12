@@ -30,9 +30,9 @@ describe("activate", () => {
   });
 
   it("keeps the manifest and package versions in step, on the core that has every seam it uses", () => {
-    expect(manifest.version).toBe("1.0.0");
+    expect(manifest.version).toBe("1.1.0");
     expect(pkg.version).toBe(manifest.version);
-    expect(manifest.minAppVersion).toBe("3.2.10");
+    expect(manifest.minAppVersion).toBe("3.2.11");
     expect(manifest.license).toBe("GPL-3.0-or-later");
     expect(pkg.license).toBe(manifest.license);
   });

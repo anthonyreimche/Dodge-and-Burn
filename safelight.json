@@ -1,7 +1,7 @@
 {
   "id": "dodge-and-burn",
   "name": "Dodge & Burn",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Paint straight onto the photo to lighten (dodge) or darken (burn) its shadows, midtones or highlights. Each stroke keeps its own range and exposure, and paints with the round brush or any brush tip another extension offers.",
   "author": "Anthony Reimche",
   "main": "dist/index.js",
@@ -9,5 +9,8 @@
   "categories": ["Develop", "Tone"],
   "keywords": ["dodge", "burn", "dodge and burn", "brush", "exposure", "shadows", "midtones", "highlights", "local adjustment", "retouch"],
   "repository": "anthonyreimche/Dodge-and-Burn",
-  "minAppVersion": "3.2.10"
+  "minAppVersion": "3.2.11",
+  "languages": {
+    "available": ["fr", "de", "zh-Hans", "zh-Hant"]
+  }
 }

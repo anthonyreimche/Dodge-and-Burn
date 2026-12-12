@@ -34,6 +34,10 @@ While the brush is on, the panel shows the brush tips, then **Size**, **Feather*
 - The strokes act in scene-linear light after Develop's own exposure and white balance, as an exposure change: every channel moves alike, so colours keep their hue. Highlights above white and colours outside sRGB are kept.
 - A photo with nothing painted costs nothing to render.
 
+## Languages
+
+From 1.1.0, on Safelight 3.2.11 or newer, the panel and its shortcut's name follow Safelight's language: English, French, German, Simplified Chinese and Traditional Chinese. The translations are in `locales/`, keyed by the English text. Undo's step names stay in English, because they are saved with the edit.
+
 ## Licence
 
 GPL-3.0-or-later. See `LICENSE`.

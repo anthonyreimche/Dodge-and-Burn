@@ -1,7 +1,7 @@
 {
   "name": "safelight-dodge-and-burn",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Dodge & Burn extension for Safelight: paint exposure onto the photo's shadows, midtones or highlights.",
   "type": "module",
   "scripts": {

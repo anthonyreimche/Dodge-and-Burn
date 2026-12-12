@@ -163,7 +163,7 @@ async function F() {
 //#endregion
 //#region src/store.ts
 var I = null;
-function L() {
+function ee() {
 	return I = x.stores.create()((e) => ({
 		brushSize: x.develop.brush.defaults.size,
 		brushFeather: x.develop.brush.defaults.feather,
@@ -188,13 +188,13 @@ function L() {
 		setBrushPreview: (t) => e({ brushPreview: t })
 	})), I;
 }
-function R() {
+function L() {
 	if (!I) throw Error("[dodge-and-burn] store used before activate()");
 	return I;
 }
 //#endregion
 //#region src/Overlay.tsx
-function z(n, r, i) {
+function R(n, r, i) {
 	let a = e(n.tip, x.develop.brushTips()), o = l(n.range, n.exposure), s = t(n, o, a, i);
 	return {
 		stroke: {
@@ -207,8 +207,8 @@ function z(n, r, i) {
 		style: s
 	};
 }
-function B() {
-	let e = x.stores.useDevelopStore, r = R()((e) => e.armed), i = R()((e) => e.mode), a = R()((e) => e.showMask), o = R()((e) => e.brushSize), s = R()((e) => e.brushFeather), c = R()((e) => e.brushErase), l = R()((e) => e.brushPreview), u = R()((e) => e.tip), d = x.develop.useBrushTips(), f = e((e) => e.photoId), p = e((e) => e.paramBag[_.layers]), { rect: m, toImage: h, toScreen: g, radiusToScreen: v, imageAspect: y } = x.develop.useDevelopOverlay(), S = b.useMemo(() => D(p), [p]), C = !d.some((e) => e.id === u), [w, T] = b.useState(!1), [E, O] = b.useState(null), k = b.useRef(null), A = b.useRef(null), j = r && !!m && !!f && !!h && !!g && !!v;
+function z() {
+	let e = x.stores.useDevelopStore, r = L()((e) => e.armed), i = L()((e) => e.mode), a = L()((e) => e.showMask), o = L()((e) => e.brushSize), s = L()((e) => e.brushFeather), c = L()((e) => e.brushErase), l = L()((e) => e.brushPreview), u = L()((e) => e.tip), d = x.develop.useBrushTips(), f = e((e) => e.photoId), p = e((e) => e.paramBag[_.layers]), { rect: m, toImage: h, toScreen: g, radiusToScreen: v, imageAspect: y } = x.develop.useDevelopOverlay(), S = b.useMemo(() => D(p), [p]), C = !d.some((e) => e.id === u), [w, T] = b.useState(!1), [E, O] = b.useState(null), k = b.useRef(null), A = b.useRef(null), j = r && !!m && !!f && !!h && !!g && !!v;
 	b.useEffect(() => {
 		if (j) return x.develop.setCanvasCursor("crosshair", { priority: 20 });
 	}, [j]), b.useEffect(() => {
@@ -218,7 +218,7 @@ function B() {
 		if (!j || e.button !== 0 || !h) return;
 		let t = x.develop.framePoint(e.currentTarget, e.clientX, e.clientY), r = h(t.x, t.y);
 		e.preventDefault(), e.stopPropagation(), e.currentTarget.setPointerCapture(e.pointerId);
-		let i = z(R().getState(), r, e.altKey), a = i.stroke.tip?.brush, { lineDabs: o, tipDabs: s, tipSpacing: c } = x.develop.brush, l = A.current, u = e.shiftKey && l ? o(l, r, i.style, y, c(a)).flatMap((e) => s(e, a, {
+		let i = R(L().getState(), r, e.altKey), a = i.stroke.tip?.brush, { lineDabs: o, tipDabs: s, tipSpacing: c } = x.develop.brush, l = A.current, u = e.shiftKey && l ? o(l, r, i.style, y, c(a)).flatMap((e) => s(e, a, {
 			x: r.x - l.x,
 			y: r.y - l.y
 		}, y, Math.random)) : s(n(r, i.style, !0), a, {
@@ -232,7 +232,7 @@ function B() {
 		O(r), T(e.altKey);
 		let i = k.current;
 		if (!i) return;
-		let a = h(r.x, r.y), o = R().getState(), s = i.tip?.brush, { shouldStamp: c, tipDabs: l, tipSpacing: u } = x.develop.brush;
+		let a = h(r.x, r.y), o = L().getState(), s = i.tip?.brush, { shouldStamp: c, tipDabs: l, tipSpacing: u } = x.develop.brush;
 		if (!c(i.last, a, o.brushSize, y, u(s))) return;
 		let d = {
 			x: a.x - i.last.x,
@@ -265,17 +265,17 @@ function B() {
 		erase: w || c
 	})) : null;
 }
-function V(e, t) {
-	let n = x.develop.brush.step(e, i(R().getState()));
-	return n ? (t && R().getState().setBrush(a({ [n.key]: n.value })), !0) : !1;
+function B(e, t) {
+	let n = x.develop.brush.step(e, i(L().getState()));
+	return n ? (t && L().getState().setBrush(a({ [n.key]: n.value })), !0) : !1;
 }
-var H = {
-	overlay: B,
+var te = {
+	overlay: z,
 	zoomable: !0,
-	onEscape: () => R().getState().setArmed(!1),
-	onAction: (e) => V(e, !0),
-	wants: (e) => V(e, !1)
-}, U = {
+	onEscape: () => L().getState().setArmed(!1),
+	onAction: (e) => B(e, !0),
+	wants: (e) => B(e, !1)
+}, ne = {
 	dodge: {
 		value: "dodge",
 		label: "Dodge",
@@ -286,7 +286,7 @@ var H = {
 		label: "Burn",
 		title: "Darken where you paint"
 	}
-}, W = {
+}, V = {
 	shadows: {
 		value: "shadows",
 		label: "Shadows",
@@ -302,90 +302,97 @@ var H = {
 		label: "Highlights",
 		title: "Strokes act most on the light tones and fade out toward the dark ones"
 	}
-}, G = "How far a stroke lightens or darkens its range, in stops. Each stroke keeps the value it was painted with", K = "Round. Install Texture Brushes for fog, cloud and other brushes", q = (e, t) => e.find((e) => e === t);
-function J() {
-	let { Slider: e } = x.components, { BrushControls: t, BrushTipPicker: n } = x.develop, { Button: r, SegmentedControl: s, Toggle: c, Row: l, Stack: u } = x.ui, d = x.stores.useDevelopStore((e) => e.paramBag), f = R()((e) => e), { armed: h, mode: g, range: _, exposure: y, showMask: S } = f, C = x.develop.useBrushTips(), w = x.develop.useCanvasToolHeld();
+}, H = "How far a stroke lightens or darkens its range, in stops. Each stroke keeps the value it was painted with", U = "Round. Install Texture Brushes for fog, cloud and other brushes", W = {
+	dodge: "Remove every dodge stroke",
+	burn: "Remove every burn stroke"
+}, G = (e, t) => ({
+	value: e.value,
+	label: t(e.label),
+	title: t(e.title)
+}), K = (e, t) => e.find((e) => e === t);
+function q() {
+	let { Slider: e } = x.components, { BrushControls: t, BrushTipPicker: n } = x.develop, { Button: r, SegmentedControl: s, Toggle: c, Row: l, Stack: u } = x.ui, d = x.stores.useDevelopStore((e) => e.paramBag), f = L()((e) => e), { armed: h, mode: g, range: _, exposure: y, showMask: S } = f, C = x.develop.useBrushTips(), w = x.develop.useCanvasToolHeld(), T = x.i18n.useT();
 	b.useEffect(() => {
-		h && !w && R().getState().setArmed(!1);
+		h && !w && L().getState().setArmed(!1);
 	}, [h, w]);
-	let T = O(d)[g].some((e) => !e.erase), E = x.keybindings.getBinding(p), D = C.find((e) => e.id === f.tip) ?? null;
+	let E = O(d)[g].some((e) => !e.erase), D = x.keybindings.getBinding(p), k = C.find((e) => e.id === f.tip) ?? null;
 	return /* @__PURE__ */ b.createElement(u, {
 		gap: 6,
 		style: { padding: 12 }
 	}, /* @__PURE__ */ b.createElement(s, {
 		size: "sm",
 		value: g,
-		options: m.map((e) => U[e]),
+		options: m.map((e) => G(ne[e], T)),
 		onChange: (e) => {
-			let t = q(m, e);
-			t && R().getState().setMode(t);
+			let t = K(m, e);
+			t && L().getState().setMode(t);
 		}
 	}), /* @__PURE__ */ b.createElement(s, {
 		size: "sm",
 		value: _,
-		options: o.map((e) => W[e]),
+		options: o.map((e) => G(V[e], T)),
 		onChange: (e) => {
-			let t = q(o, e);
-			t && R().getState().setRange(t);
+			let t = K(o, e);
+			t && L().getState().setRange(t);
 		}
 	}), /* @__PURE__ */ b.createElement(e, {
-		label: "Exposure (EV)",
-		title: G,
+		label: T("Exposure (EV)"),
+		title: T(H),
 		value: y,
 		min: v.min,
 		max: v.max,
 		step: v.step,
 		defaultValue: v.default,
-		onChange: (e) => R().getState().setExposure(e)
+		onChange: (e) => L().getState().setExposure(e)
 	}), /* @__PURE__ */ b.createElement(l, {
 		gap: 6,
 		style: { marginTop: "4px" }
 	}, /* @__PURE__ */ b.createElement(r, {
 		size: "sm",
 		active: h,
-		title: E ? `Paint onto the photo (${E})` : "Paint onto the photo",
-		onClick: () => R().getState().toggleArmed()
-	}, h ? "Done" : "Paint"), /* @__PURE__ */ b.createElement(r, {
+		title: D ? T("Paint onto the photo ({shortcut})", { shortcut: D }) : T("Paint onto the photo"),
+		onClick: () => L().getState().toggleArmed()
+	}, T(h ? "Done" : "Paint")), /* @__PURE__ */ b.createElement(r, {
 		size: "sm",
 		variant: "ghost",
-		disabled: !T,
-		title: `Remove every ${g} stroke`,
+		disabled: !E,
+		title: T(W[g]),
 		onClick: () => void P(g)
-	}, "Clear")), h ? /* @__PURE__ */ b.createElement(b.Fragment, null, /* @__PURE__ */ b.createElement(n, {
+	}, T("Clear"))), h ? /* @__PURE__ */ b.createElement(b.Fragment, null, /* @__PURE__ */ b.createElement(n, {
 		tips: C,
-		value: D?.id ?? null,
-		roundTitle: C.length === 0 ? K : "Round",
-		onChange: (e) => R().getState().setTip(e)
+		value: k?.id ?? null,
+		roundTitle: C.length === 0 ? T(U) : T("Round"),
+		onChange: (e) => L().getState().setTip(e)
 	}), /* @__PURE__ */ b.createElement(t, {
 		settings: i(f),
-		onChange: (e) => R().getState().setBrush(a(e)),
-		onPreview: (e) => R().getState().setBrushPreview(e),
+		onChange: (e) => L().getState().setBrush(a(e)),
+		onPreview: (e) => L().getState().setBrushPreview(e),
 		erase: f.brushErase,
-		onEraseChange: (e) => R().getState().setBrush({ brushErase: e }),
+		onEraseChange: (e) => L().getState().setBrush({ brushErase: e }),
 		extras: /* @__PURE__ */ b.createElement(c, {
 			checked: S,
-			onChange: (e) => R().getState().setShowMask(e),
-			label: "Show mask"
+			onChange: (e) => L().getState().setShowMask(e),
+			label: T("Show mask")
 		})
 	})) : null);
 }
-var Y = (e) => Number.isInteger(e) ? `${e}.0` : `${e}`, X = `
+var J = (e) => Number.isInteger(e) ? `${e}.0` : `${e}`, Y = `
 float dnbEncode(float y) {
   float v = clamp(y, 0.0, 1.0);
   return v <= 0.0031308 ? 12.92 * v : 1.055 * pow(v, 1.0 / 2.4) - 0.055;
 }
 vec3 dnbWeights(vec3 lin) {
-  float l = dnbEncode(dot(lin, vec3(${c.map(Y).join(", ")})));
+  float l = dnbEncode(dot(lin, vec3(${c.map(J).join(", ")})));
   float k = 1.0 - l;
   return vec3(k * k, 4.0 * l * k, l * l);
 }
-float dnbStops(vec4 paint, vec3 w) { return dot(paint.rgb, w) * paint.a; }`, Z = `
+float dnbStops(vec4 paint, vec3 w) { return dot(paint.rgb, w) * paint.a; }`, X = `
 if (${g} > 0.5) {
   vec3 dnbW = dnbWeights(lin);
-  float dnbEv = ${Y(s)} * (dnbStops(${h}(0, srcUv), dnbW) - dnbStops(${h}(1, srcUv), dnbW));
+  float dnbEv = ${J(s)} * (dnbStops(${h}(0, srcUv), dnbW) - dnbStops(${h}(1, srcUv), dnbW));
   lin *= exp2(dnbEv);
 }`;
-function ee() {
+function Z() {
 	return {
 		id: d,
 		name: "Dodge & Burn",
@@ -403,28 +410,28 @@ function ee() {
 			key: h,
 			kind: "paint"
 		}],
-		helpers: X,
-		glsl: Z
+		helpers: Y,
+		glsl: X
 	};
 }
 //#endregion
 //#region src/index.tsx
 var Q = null, $ = null;
-function te(e) {
-	S(e), L(), Q = e, e.registerProcessingStage(ee()), $ = R().subscribe((t, n) => {
-		t.armed !== n.armed && e.develop.setCanvasTool(t.armed ? H : null);
+function re(e) {
+	S(e), ee(), Q = e, e.registerProcessingStage(Z()), $ = L().subscribe((t, n) => {
+		t.armed !== n.armed && e.develop.setCanvasTool(t.armed ? te : null);
 	}), e.registerKeybinding({
 		id: p,
 		label: "Paint dodge and burn",
 		category: "Develop",
 		defaultCombo: "Shift+D",
 		handler: () => {
-			e.navigation.current() === "develop" && e.stores.useDevelopStore.getState().photoId && R().getState().toggleArmed();
+			e.navigation.current() === "develop" && e.stores.useDevelopStore.getState().photoId && L().getState().toggleArmed();
 		}
 	}), e.registerPanel({
 		id: f,
 		title: "Dodge & Burn",
-		component: J,
+		component: q,
 		defaultDock: {
 			module: "develop",
 			direction: "right",
@@ -434,18 +441,18 @@ function te(e) {
 		onReset: () => void F()
 	});
 }
-function ne() {
+function ie() {
 	let e = Q;
 	if (e) {
 		Q = null;
 		try {
-			R().getState().setArmed(!1), $?.(), $ = null, e.develop.setCanvasTool(null), e.unregisterProcessingStage(d);
+			L().getState().setArmed(!1), $?.(), $ = null, e.develop.setCanvasTool(null), e.unregisterProcessingStage(d);
 		} catch (e) {
 			console.warn("[dodge-and-burn] deactivate failed:", e);
 		}
 	}
 }
 //#endregion
-export { u as EXT_ID, f as PANEL_ID, te as activate, ne as deactivate };
+export { u as EXT_ID, f as PANEL_ID, re as activate, ie as deactivate };
 
 //# sourceMappingURL=index.js.map

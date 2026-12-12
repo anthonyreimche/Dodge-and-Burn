@@ -46,6 +46,7 @@ type FakeMembers = Pick<
   | "registerProcessingStage"
   | "unregisterProcessingStage"
   | "registerKeybinding"
+  | "i18n"
 > & {
   navigation: Pick<SafelightAPI["navigation"], "current">;
   components: Pick<SafelightAPI["components"], "Slider">;
@@ -185,9 +186,25 @@ export interface Rig {
   setTips(tips: readonly BrushTipContribution[]): void;
   develop: { setState(patch: Partial<FakeDevelop>): void };
   ui: { setState(patch: { activeModule: string }): void };
+  /** Every key the extension asked api.i18n for, in any language. */
+  asked: Set<string>;
 }
 
-export function fakeApi(initial: Record<string, unknown> = {}): Rig {
+/** Fills `{name}` placeholders the way core does; plural forms aren't needed here. */
+const fill = (text: string, values?: Readonly<Record<string, string | number>>): string =>
+  text.replace(/\{(\w+)\}/g, (token, name: string) => (values?.[name] === undefined ? token : String(values[name])));
+
+/** `language` and `messages` stand in for the interface's language and the
+ *  extension's locale file for it. */
+export function fakeApi(
+  initial: Record<string, unknown> = {},
+  { language = "en", messages = {} as Record<string, string> } = {},
+): Rig {
+  const asked = new Set<string>();
+  const t = (key: string, values?: Readonly<Record<string, string | number>>): string => {
+    asked.add(key);
+    return fill(messages[key] ?? key, values);
+  };
   const panels: PanelContribution[] = [];
   const stages: ProcessingStageContribution[] = [];
   const keybindings: KeyActionContribution[] = [];
@@ -266,6 +283,13 @@ export function fakeApi(initial: Record<string, unknown> = {}): Rig {
     registerProcessingStage: (c) => void stages.push(c),
     unregisterProcessingStage: (id) => void unregistered.push(id),
     registerKeybinding: (c) => void keybindings.push(c),
+    i18n: {
+      t,
+      useT: () => t,
+      language: () => language,
+      useLanguage: () => language,
+      onChange: () => () => {},
+    },
     components: { Slider },
     develop: {
       setCanvasTool: (tool) => canvas.setState(tool ? { held: tool, owner: EXT_ID } : { held: null, owner: null }),
@@ -347,6 +371,7 @@ export function fakeApi(initial: Record<string, unknown> = {}): Rig {
     takeCanvas: () => canvas.setState({ held: { overlay: () => null }, owner: "another" }),
     develop: { setState: (patch) => develop.setState(patch) },
     ui: { setState: (patch) => uiStore.setState(patch) },
+    asked,
     sliders: (root) =>
       [...root.querySelectorAll("[data-slider]")].map((el) => {
         const props = sliderProps.get(Number(el.getAttribute("data-slider")));
